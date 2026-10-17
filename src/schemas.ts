@@ -1,4 +1,7 @@
-import { LogSchema } from "@little-nebulae/log";
+import type { Log } from "@little-nebulae/log";
+import type { SuperJSONResultOf } from "@little-nebulae/superjson";
+
+import { SuperJSONResultSchema } from "@little-nebulae/superjson";
 import {
   NonEmptyStringSchema,
   PositiveIntegerSchema,
@@ -10,6 +13,8 @@ export const PinoLogSchema = z.looseObject({
   time: PositiveIntegerSchema,
   pid: PositiveIntegerSchema,
   hostname: NonEmptyStringSchema,
-  log: LogSchema,
+  deserializedLog: SuperJSONResultSchema.transform(
+    (value) => value as SuperJSONResultOf<Log>,
+  ),
 });
 export type PinoLog = z.infer<typeof PinoLogSchema>;
