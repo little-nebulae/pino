@@ -13,7 +13,7 @@ export const PinoLogSchema = z.looseObject({
   time: PositiveIntegerSchema,
   pid: PositiveIntegerSchema,
   hostname: NonEmptyStringSchema,
-  deserializedLog: SuperJSONResultSchema.transform(
+  serializedLog: SuperJSONResultSchema.transform(
     (value) => value as SuperJSONResultOf<Log>,
   ),
 });

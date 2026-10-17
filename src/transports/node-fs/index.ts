@@ -6,6 +6,7 @@ import {
   generateEntryNameFromTime,
   nodeWriteFile,
 } from "@little-nebulae/node-fs";
+import { superjsonDeserialize } from "@little-nebulae/superjson";
 import { join } from "node:path";
 import build from "pino-abstract-transport";
 
@@ -22,9 +23,15 @@ export async function pinoNodeFsTransport({
       if (!parseResult.success) {
         return;
       }
-      const { log } = parseResult.data;
+      const { serializedLog } = parseResult.data;
 
-      const stringifyResult = jsonStringify(log);
+      const deserializeResult = superjsonDeserialize(serializedLog);
+      if (!deserializeResult.success) {
+        return;
+      }
+      const log = deserializeResult.data;
+
+      const stringifyResult = jsonStringify(serializedLog);
       if (!stringifyResult.success) {
         return;
       }
